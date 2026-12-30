@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="am"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>የመጽሐፍ ቅዱስ ንባብ</title>
+<style>body{font-family:sans-serif;margin:0;padding:12px;background:#f6f3ec}h1{font-size:20px;text-align:center}#bar{height:14px;background:#ddd;border-radius:7px;overflow:hidden}#fill{height:100%;background:#2e7d32;width:0}#info{text-align:center;margin:6px 0 12px}.m{font-weight:bold;margin:14px 0 6px}.g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.d{background:#fff;border:1px solid #ccc;border-radius:8px;padding:6px 2px;text-align:center;font-size:11px}.d b{display:block;font-size:14px}.d.on{background:#c8e6c9;border-color:#2e7d32}.d.today{outline:3px solid #f9a825}button{margin:16px auto;display:block;padding:8px 16px}</style></head><body>
+<h1>የመጽሐፍ ቅዱስ የአንድ ዓመት ንባብ</h1><div id="bar"><div id="fill"></div></div><div id="info"></div><div id="app"></div><button onclick="if(confirm('ሁሉም ይጥፋ?')){localStorage.clear();location.reload()}">ዳግም ጀምር</button>
+<script>
+const B="ዘፍጥረት50,ዘፀአት40,ዘሌዋውያን27,ዘኍልቍ36,ዘዳግም34,ኢያሱ24,መሳፍንት21,ሩት4,1ሳሙኤል31,2ሳሙኤል24,1ነገሥት22,2ነገሥት25,1ዜና መዋዕል29,2ዜና መዋዕል36,ዕዝራ10,ነህምያ13,አስቴር10,ኢዮብ42,መዝሙር150,ምሳሌ31,መክብብ12,ማሕልየ መሓልይ8,ኢሳይያስ66,ኤርምያስ52,ሰቆቃወ ኤርምያስ5,ሕዝቅኤል48,ዳንኤል12,ሆሴዕ14,ኢዮኤል3,አሞጽ9,አብድዩ1,ዮናስ4,ሚክያስ7,ናሆም3,ዕንባቆም3,ሶፎንያስ3,ሐጌ2,ዘካርያስ14,ሚልክያስ4,ማቴዎስ28,ማርቆስ16,ሉቃስ24,ዮሐንስ21,ሐዋርያት ሥራ28,ሮሜ16,1ቆሮንቶስ16,2ቆሮንቶስ13,ገላትያ6,ኤፌሶን6,ፊልጵስዩስ4,ቆላስይስ4,1ተሰሎንቄ5,2ተሰሎንቄ3,1ጢሞቴዎስ6,2ጢሞቴዎስ4,ቲቶ3,ፊልሞና1,ዕብራውያን13,ያዕቆብ5,1ጴጥሮስ5,2ጴጥሮስ3,1ዮሐንስ5,2ዮሐንስ1,3ዮሐንስ1,ይሁዳ1,ራእይ22".split(",");
+const ch=[];B.forEach(s=>{const m=s.match(/^(.*?)(\d+)$/);for(let i=1;i<=+m[2];i++)ch.push(m[1]+" "+i)});
+const M=["መስከረም","ጥቅምት","ኅዳር","ታኅሣሥ","ጥር","የካቲት","መጋቢት","ሚያዝያ","ግንቦት","ሰኔ","ሐምሌ","ነሐሴ","ጳጉሜን"];
+const S=JSON.parse(localStorage.s||"{}");if(!S.start)S.start=Date.now();if(!S.done)S.done={};
+const today=Math.floor((Date.now()-S.start)/864e5);
+const app=document.getElementById("app");let day=0;
+for(let m=0;m<13;m++){const n=m<12?30:5;app.innerHTML+=`<div class=m>${M[m]}</div><div class=g id=m${m}></div>`;
+for(let k=1;k<=n;k++){const i=day++;const a=Math.floor(i*ch.length/365),z=Math.floor((i+1)*ch.length/365)-1;
+const e=document.createElement("div");e.className="d"+(S.done[i]?" on":"")+(i==today?" today":"");
+e.innerHTML=`<b>${k}</b>${ch[a]}<br>እስከ ${ch[z]}`;
+e.onclick=()=>{S.done[i]=!S.done[i];e.classList.toggle("on");save()};
+document.getElementById("m"+m).appendChild(e)}}
+function save(){localStorage.s=JSON.stringify(S);const c=Object.values(S.done).filter(Boolean).length;
+document.getElementById("fill").style.width=(c/365*100)+"%";
+document.getElementById("info").textContent=c+" ከ365 ቀናት ተነበቡ ("+Math.round(c/3.65)+"%)"}
+save();
+</script></body></html>
